@@ -35,6 +35,14 @@ export default function Header() {
 
   const isActive = (href: string) => pathname.startsWith(href);
 
+  /* Every control inside the pill follows the pill's height, so the gap between
+     the control and the pill's edge is the same on all sides:
+       pill h-16 (64px) → controls 44px, 10px gap  (matches pe-2.5)
+       pill h-12 (48px) → controls 36px, 6px gap   (matches pe-1.5) */
+  const ctrlH = scrolled ? "h-9" : "h-11";
+  const ctrlText = scrolled ? "text-[13px]" : "text-sm";
+  const ctrlBtn = scrolled ? "!h-9 !text-[13px]" : "!h-11 !text-sm"; // "!" to beat Button's own sizing
+
   /* copper underline under the active link (and a short one on hover) */
   const linkClass = (href: string) =>
     `relative px-3.5 py-2 text-sm transition-colors after:absolute after:inset-x-3.5 after:bottom-0.5 after:h-0.5 after:origin-center after:rounded-full after:bg-[#D49A62] after:transition-transform after:duration-300 ${
@@ -55,10 +63,10 @@ export default function Header() {
         <div className="relative mx-auto max-w-5xl">
           {/* floating dark-glass pill: shrinks and gets a stronger blur on scroll */}
           <div
-            className={`relative flex items-center justify-between gap-3 rounded-full border border-white/15 ps-5 pe-2.5 backdrop-saturate-150 transition-all duration-300 ${
+            className={`relative flex items-center justify-between gap-3 rounded-full border border-white/15 ps-5 backdrop-saturate-150 transition-all duration-300 ${
               scrolled
-                ? "h-12 bg-navy-900/80 backdrop-blur-2xl shadow-[0_10px_40px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
-                : "h-16 bg-navy-900/45 backdrop-blur-xl shadow-[0_10px_40px_-14px_rgb(0_0_0/0.45),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
+                ? "pe-1.5 h-12 bg-navy-900/80 backdrop-blur-2xl shadow-[0_10px_40px_-14px_rgb(0_0_0/0.55),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
+                : "pe-2.5 h-16 bg-navy-900/45 backdrop-blur-xl shadow-[0_10px_40px_-14px_rgb(0_0_0/0.45),inset_0_1px_0_0_rgb(255_255_255/0.12)]"
             }`}
           >
             <div
@@ -81,7 +89,7 @@ export default function Header() {
               <a
                 href={site.phones[0].href}
                 dir="ltr"
-                className="hidden items-center gap-2 px-2 text-sm text-ivory/85 transition-colors hover:text-bronze-300 xl:flex"
+                className={`hidden items-center gap-2 px-2 ${ctrlH} ${ctrlText} text-ivory/85 transition-all duration-300 hover:text-bronze-300 xl:flex`}
               >
                 {phoneIcon}
                 {site.phones[0].label}
@@ -89,19 +97,25 @@ export default function Header() {
               <a
                 href={catalogHref}
                 download
-                className="inline-flex items-center gap-2 rounded-full border border-white/20 px-4 py-2 text-sm text-ivory transition-colors hover:border-bronze-300 hover:text-bronze-300"
+                className={`inline-flex items-center gap-2 rounded-full border border-white/20 px-4 ${ctrlH} ${ctrlText} text-ivory transition-all duration-300 hover:border-bronze-300 hover:text-bronze-300`}
               >
                 {downloadIcon}
                 کاتالوگ
               </a>
-              <Button href="/contact" variant="bronze" className="!px-5 !py-2 !text-sm">
+              <Button
+                href="/contact"
+                variant="bronze"
+                className={`!inline-flex !items-center !justify-center !px-5 !py-0 ${ctrlBtn}`}
+              >
                 درخواست مشاوره
               </Button>
             </div>
 
             <button
               type="button"
-              className="grid h-10 w-10 place-items-center rounded-full text-ivory transition-colors hover:bg-white/10 lg:hidden"
+              className={`grid place-items-center rounded-full text-ivory transition-all duration-300 hover:bg-white/10 lg:hidden ${
+                scrolled ? "h-9 w-9" : "h-11 w-11"
+              }`}
               aria-label={open ? "بستن منو" : "باز کردن منو"}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
@@ -132,10 +146,11 @@ export default function Header() {
                   {item.label}
                 </Link>
               ))}
+              {/* the three actions share one height (h-12) */}
               <a
                 href={site.phones[0].href}
                 dir="ltr"
-                className="flex items-center justify-center gap-2 rounded-2xl px-4 py-3 text-ivory hover:bg-white/10"
+                className="flex h-12 items-center justify-center gap-2 rounded-2xl px-4 text-ivory hover:bg-white/10"
               >
                 {phoneIcon}
                 {site.phones[0].label}
@@ -143,12 +158,16 @@ export default function Header() {
               <a
                 href={catalogHref}
                 download
-                className="flex items-center justify-center gap-2 rounded-2xl border border-white/20 px-4 py-3 text-ivory hover:border-bronze-300 hover:text-bronze-300"
+                className="flex h-12 items-center justify-center gap-2 rounded-2xl border border-white/20 px-4 text-ivory hover:border-bronze-300 hover:text-bronze-300"
               >
                 {downloadIcon}
                 دانلود کاتالوگ
               </a>
-              <Button href="/contact" variant="bronze" className="mt-2 w-full">
+              <Button
+                href="/contact"
+                variant="bronze"
+                className="mt-2 w-full !h-12 !py-0 !inline-flex !items-center !justify-center"
+              >
                 درخواست مشاوره
               </Button>
             </nav>
